@@ -29,7 +29,7 @@ jobs:
             echo "keyAlias=androiddebugkey"
             echo "keyPassword=android"
           } > keystore.properties
-      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon -Dorg.gradle.java.home="$JAVA_HOME"
       - name: Nomear o APK
         id: apk
         run: |
